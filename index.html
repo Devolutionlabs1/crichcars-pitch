@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Devolution Labs × CRICH CARS — AI Workforce Pitch Deck</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; background: #0a0a0a; color: #fff; }
+  .slide { width: 1280px; min-height: 720px; margin: 0 auto 40px; padding: 72px 80px; position: relative; page-break-after: always; display: flex; flex-direction: column; justify-content: center; border: 1px solid #141414; }
+  .slide-cover { text-align: center; align-items: center; background: radial-gradient(ellipse at 50% 0%, #0a1a2a 0%, #0a0a0a 70%); }
+  .logo { font-size: 13px; letter-spacing: 5px; text-transform: uppercase; color: #22d3ee; margin-bottom: 28px; font-weight: 700; }
+  .cover-title { font-size: 68px; font-weight: 900; line-height: 1.0; margin-bottom: 20px; letter-spacing: -2px; }
+  .cover-title span { color: #22d3ee; }
+  .cover-sub { font-size: 18px; color: #555; font-weight: 400; letter-spacing: 2px; text-transform: uppercase; }
+  .slide-number { position: absolute; bottom: 28px; right: 44px; font-size: 11px; color: #2a2a2a; letter-spacing: 3px; }
+  .slide-label { font-size: 11px; letter-spacing: 5px; text-transform: uppercase; color: #22d3ee; margin-bottom: 20px; font-weight: 700; }
+  h2 { font-size: 46px; font-weight: 900; line-height: 1.1; margin-bottom: 28px; letter-spacing: -1px; }
+  h2 span { color: #22d3ee; }
+  p { font-size: 17px; line-height: 1.75; color: #888; margin-bottom: 14px; }
+  p strong { color: #ddd; }
+  .divider { width: 48px; height: 3px; background: #22d3ee; margin: 24px 0; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; margin-top: 28px; }
+  .bullet-list { list-style: none; }
+  .bullet-list li { font-size: 16px; color: #888; padding: 9px 0 9px 22px; border-bottom: 1px solid #161616; position: relative; line-height: 1.55; }
+  .bullet-list li::before { content: '→'; position: absolute; left: 0; color: #22d3ee; font-weight: 700; }
+  .bullet-list li strong { color: #ddd; }
+  table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+  th { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #444; padding: 11px 14px; text-align: left; border-bottom: 1px solid #1a1a1a; }
+  td { font-size: 15px; color: #888; padding: 13px 14px; border-bottom: 1px solid #0f0f0f; }
+  td:first-child { color: #ddd; font-weight: 600; }
+  td:last-child { color: #22d3ee; font-weight: 700; text-align: right; }
+  .total-row td { color: #fff; font-weight: 800; font-size: 17px; border-top: 2px solid #22d3ee; border-bottom: none; padding-top: 16px; }
+  .total-row td:last-child { color: #22d3ee; font-size: 20px; }
+  .stat-row { display: flex; gap: 40px; margin-top: 36px; }
+  .stat-block { flex: 1; }
+  .stat-block .num { font-size: 48px; font-weight: 900; color: #22d3ee; line-height: 1; }
+  .stat-block .lbl { font-size: 12px; color: #555; text-transform: uppercase; letter-spacing: 2px; margin-top: 6px; }
+  .stat-block .desc { font-size: 14px; color: #666; margin-top: 6px; line-height: 1.5; }
+  .big-stat { font-size: 88px; font-weight: 900; color: #22d3ee; line-height: 1; letter-spacing: -4px; }
+  .big-stat-lbl { font-size: 18px; color: #555; text-transform: uppercase; letter-spacing: 2px; margin-top: 8px; }
+  .bot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 28px; }
+  .bot-card { background: #0d0d0d; border: 1px solid #1a1a1a; border-left: 3px solid #22d3ee; padding: 24px 28px; border-radius: 8px; }
+  .bot-card.purple { border-left-color: #8b5cf6; }
+  .bot-card.blue { border-left-color: #3b82f6; }
+  .bot-card.green { border-left-color: #10b981; }
+  .bot-card h4 { font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+  .bot-card .bot-label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #22d3ee; margin-bottom: 10px; font-weight: 700; }
+  .bot-card.purple .bot-label { color: #a78bfa; }
+  .bot-card.blue .bot-label { color: #60a5fa; }
+  .bot-card.green .bot-label { color: #34d399; }
+  .bot-card p { font-size: 14px; color: #666; margin: 0; line-height: 1.6; }
+  .phase-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-top: 28px; }
+  .phase-card { background: #0d0d0d; border: 1px solid #1a1a1a; border-top: 3px solid #22d3ee; padding: 24px; border-radius: 0 0 8px 8px; }
+  .phase-num { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #22d3ee; margin-bottom: 10px; }
+  .phase-title { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+  .phase-detail { font-size: 13px; color: #555; line-height: 1.6; }
+  .phase-savings { font-size: 24px; font-weight: 900; color: #22d3ee; margin-top: 14px; }
+  .closing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 28px; }
+  .closing-card { background: #0d0d0d; border: 1px solid #1a1a1a; padding: 24px; border-radius: 8px; }
+  .closing-card h4 { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: #22d3ee; margin-bottom: 10px; }
+  .closing-card p { font-size: 14px; color: #666; margin: 0; line-height: 1.6; }
+
+  /* ORG CHART — matching the screenshot exactly */
+  .org-wrap { margin-top: 28px; display: flex; flex-direction: column; align-items: center; width: 100%; }
+  .org-level { display: flex; justify-content: center; gap: 16px; width: 100%; position: relative; }
+  .org-node { display: flex; align-items: center; gap: 12px; padding: 14px 22px; border-radius: 12px; }
+  .org-node-ceo {
+    background: #071522;
+    border: 1.5px solid #22d3ee;
+    box-shadow: 0 0 24px rgba(34,211,238,0.2), inset 0 0 12px rgba(34,211,238,0.04);
+    min-width: 280px;
+  }
+  .org-node-dept {
+    background: #0d0a1f;
+    border: 1.5px solid #7c3aed;
+    box-shadow: 0 0 18px rgba(124,58,237,0.2), inset 0 0 8px rgba(124,58,237,0.04);
+    min-width: 210px;
+  }
+  .org-node-team {
+    background: #060e1a;
+    border: 1px solid #1e3a5f;
+    box-shadow: 0 0 10px rgba(30,58,95,0.3);
+    min-width: 170px;
+  }
+  .node-icon { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+  .icon-ceo { background: rgba(34,211,238,0.12); }
+  .icon-dept { background: rgba(124,58,237,0.12); }
+  .icon-team { background: rgba(30,58,95,0.4); }
+  .node-text { display: flex; flex-direction: column; gap: 2px; }
+  .node-lvl { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; font-weight: 700; }
+  .lvl-ceo { color: #22d3ee; }
+  .lvl-dept { color: #a78bfa; }
+  .lvl-team { color: #3b6cb7; }
+  .node-name { font-size: 15px; font-weight: 700; white-space: nowrap; }
+  .name-ceo { color: #22d3ee; }
+  .name-dept { color: #c4b5fd; }
+  .name-team { color: #7ba8d4; }
+
+  /* Connector lines */
+  .org-vline { width: 2px; height: 28px; background: linear-gradient(to bottom, #22d3ee88, #7c3aed88); margin: 0 auto; }
+  .org-hline-wrap { display: flex; justify-content: center; width: 100%; margin: 0; }
+  .org-hline { height: 2px; background: linear-gradient(to right, #7c3aed44, #7c3aed88, #7c3aed44); }
+
+  .contact-block { margin-top: 40px; text-align: center; }
+  .contact-block a { color: #22d3ee; font-size: 20px; text-decoration: none; letter-spacing: 1px; }
+  .contact-block p { font-size: 14px; color: #333; margin-top: 6px; }
+  .hero-number { font-size: 76px; font-weight: 900; color: #22d3ee; line-height: 1; letter-spacing: -3px; }
+  .hero-sub { font-size: 20px; color: #444; margin-top: 8px; text-transform: uppercase; letter-spacing: 2px; }
+</style>
+</head>
+<body>
+
+<!-- SLIDE 1: COVER -->
+<div class="slide slide-cover">
+  <div class="logo">Devolution Labs</div>
+  <div class="cover-title">The <span>AI Workforce</span><br>for CRICH Cars</div>
+  <div class="cover-sub">Content · SEO · Leads · Operations — Long Island, NY — 2026</div>
+  <div class="slide-number">01</div>
+</div>
+
+<!-- SLIDE 2: THE PROBLEM -->
+<div class="slide">
+  <div class="slide-label">The Problem</div>
+  <h2>CRICH Cars competes on<br><span>inventory, price, and presence.</span></h2>
+  <div class="divider"></div>
+  <div class="two-col">
+    <div>
+      <p>Every automotive dealer on Long Island is fighting for the same buyers. The difference between who gets the lead and who loses it comes down to three things: <strong>who shows up first in search</strong>, <strong>who responds fastest</strong>, and <strong>who follows up longest</strong>.</p>
+      <p>Right now, CRICH Cars handles all three with people. That means missed leads, inconsistent follow-up, content that does not rank, and ad spend that does not convert. Devolution Labs fixes all of it — without adding headcount.</p>
+    </div>
+    <ul class="bullet-list">
+      <li>Average dealership <strong>loses 70% of internet leads</strong> due to slow or no follow-up</li>
+      <li>Most dealer websites have <strong>zero SEO strategy</strong> for local search</li>
+      <li>Content is posted inconsistently or <strong>not at all</strong></li>
+      <li>BDC staff costs <strong>$50K–$80K per year</strong> per rep, with high turnover</li>
+      <li>Ad spend is wasted on <strong>unqualified clicks</strong> with no automated nurture</li>
+      <li>Competitor dealerships are <strong>already deploying AI</strong> for these exact functions</li>
+    </ul>
+  </div>
+  <div class="slide-number">02</div>
+</div>
+
+<!-- SLIDE 3: THE OPPORTUNITY -->
+<div class="slide">
+  <div class="slide-label">The Opportunity</div>
+  <div class="big-stat">$640K+</div>
+  <div class="big-stat-lbl">Estimated 6-month revenue impact for CRICH Cars</div>
+  <div class="stat-row">
+    <div class="stat-block">
+      <div class="num">150–250</div>
+      <div class="lbl">New Leads / Month</div>
+      <div class="desc">Generated by the dedicated Lead Generation Agent across all channels</div>
+    </div>
+    <div class="stat-block">
+      <div class="num">12–20</div>
+      <div class="lbl">Extra Units / Month</div>
+      <div class="desc">At standard close rates from AI-generated and AI-nurtured leads</div>
+    </div>
+    <div class="stat-block">
+      <div class="num">45–60 days</div>
+      <div class="lbl">Payback Period</div>
+      <div class="desc">Deployment pays for itself before the end of month two</div>
+    </div>
+    <div class="stat-block">
+      <div class="num">24/7</div>
+      <div class="lbl">Coverage</div>
+      <div class="desc">Every lead responded to, every inquiry followed up, around the clock</div>
+    </div>
+  </div>
+  <div class="slide-number">03</div>
+</div>
+
+<!-- SLIDE 4: THE AI WORKFORCE — ORG CHART -->
+<div class="slide">
+  <div class="slide-label">The AI Workforce Structure</div>
+  <h2>Built for CRICH Cars.<br><span>Every bot. Every role. Every function.</span></h2>
+
+  <div class="org-wrap">
+    <!-- Level 1 -->
+    <div class="org-level">
+      <div class="org-node org-node-ceo">
+        <div class="node-icon icon-ceo">⬡</div>
+        <div class="node-text">
+          <div class="node-lvl lvl-ceo">LEVEL 1</div>
+          <div class="node-name name-ceo">AI Operations Executive</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="org-vline"></div>
+
+    <!-- Level 2 -->
+    <div class="org-level" style="gap:32px;">
+      <div class="org-node org-node-dept">
+        <div class="node-icon icon-dept">◈</div>
+        <div class="node-text">
+          <div class="node-lvl lvl-dept">LEVEL 2</div>
+          <div class="node-name name-dept">Marketing Dept</div>
+        </div>
+      </div>
+      <div class="org-node org-node-dept">
+        <div class="node-icon icon-dept">◈</div>
+        <div class="node-text">
+          <div class="node-lvl lvl-dept">LEVEL 2</div>
+          <div class="node-name name-dept">Sales Dept</div>
+        </div>
+      </div>
+      <div class="org-node org-node-dept">
+        <div class="node-icon icon-dept">◈</div>
+        <div class="node-text">
+          <div class="node-lvl lvl-dept">LEVEL 2</div>
+          <div class="node-name name-dept">Service Dept</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="org-vline"></div>
+
+    <!-- Level 3 -->
+    <div class="org-level" style="gap:10px; flex-wrap: wrap; justify-content: center;">
+      <div class="org-node org-node-team"><div class="node-text"><div class="node-lvl lvl-team">L3</div><div class="node-name name-team" style="font-size:12px;">SEO Agent</div></div></div>
+      <div class="org-node org-node-team"><div class="node-text"><div class="node-lvl lvl-team">L3</div><div class="node-name name-team" style="font-size:12px;">Content Agent</div></div></div>
+      <div class="org-node org-node-team"><div class="node-text"><div class="node-lvl lvl-team">L3</div><div class="node-name name-team" style="font-size:12px;">Lead Gen Agent</div></div></div>
+      <div class="org-node org-node-team"><div class="node-text"><div class="node-lvl lvl-team">L3</div><div class="node-name name-team" style="font-size:12px;">Lead Response Agent</div></div></div>
+      <div class="org-node org-node-team"><div class="node-text"><div class="node-lvl lvl-team">L3</div><div class="node-name name-team" style="font-size:12px;">Trade-In Agent</div></div></div>
+      <div class="org-node org-node-team"><div class="node-text"><div class="node-lvl lvl-team">L3</div><div class="node-name name-team" style="font-size:12px;">Reputation Agent</div></div></div>
+      <div class="org-node org-node-team"><div class="node-text"><div class="node-lvl lvl-team">L3</div><div class="node-name name-team" style="font-size:12px;">Service Scheduling</div></div></div>
+      <div class="org-node org-node-team"><div class="node-text"><div class="node-lvl lvl-team">L3</div><div class="node-name name-team" style="font-size:12px;">Retention Agent</div></div></div>
+      <div class="org-node org-node-team"><div class="node-text"><div class="node-lvl lvl-team">L3</div><div class="node-name name-team" style="font-size:12px;">Finance Agent</div></div></div>
+      <div class="org-node org-node-team"><div class="node-text"><div class="node-lvl lvl-team">L3</div><div class="node-name name-team" style="font-size:12px;">Inventory Agent</div></div></div>
+      <div class="org-node org-node-team"><div class="node-text"><div class="node-lvl lvl-team">L3</div><div class="node-name name-team" style="font-size:12px;">Ad Spend Agent</div></div></div>
+      <div class="org-node org-node-team"><div class="node-text"><div class="node-lvl lvl-team">L3</div><div class="node-name name-team" style="font-size:12px;">Vendor Agent</div></div></div>
+    </div>
+  </div>
+  <div class="slide-number">04</div>
+</div>
+
+<!-- SLIDE 5A: MARKETING AND SALES AGENTS -->
+<div class="slide">
+  <div class="slide-label">What Each Agent Does — Marketing and Sales</div>
+  <h2>Six agents.<br><span>Marketing, leads, and sales covered.</span></h2>
+  <div class="bot-grid">
+    <div class="bot-card">
+      <div class="bot-label">SEO Agent</div>
+      <h4>Ranks CRICH Cars in local search</h4>
+      <p>Monitors Google rankings across all target keywords. Writes and publishes optimized vehicle listings, blog posts, and local landing pages weekly. Tracks competitor rankings and adjusts strategy automatically. Goal: page 1 for every major search in the Long Island market.</p>
+    </div>
+    <div class="bot-card purple">
+      <div class="bot-label">Content Agent</div>
+      <h4>Keeps CRICH Cars visible daily</h4>
+      <p>Generates daily social posts across Instagram, Facebook, and TikTok. Inventory spotlights, testimonial reposts, local community content, and promotional offers. Writes monthly email newsletters to the full customer database. No staff involvement required.</p>
+    </div>
+    <div class="bot-card blue">
+      <div class="bot-label">Lead Generation Agent</div>
+      <h4>Finds buyers before they find you</h4>
+      <p>Actively searches Facebook Marketplace, Craigslist, and local platforms for in-market buyers. Qualifies prospects and initiates first contact on behalf of CRICH Cars. Delivers 150 to 250 qualified leads per month to the sales team.</p>
+    </div>
+    <div class="bot-card green">
+      <div class="bot-label">Lead Response Agent</div>
+      <h4>Responds to every inquiry in seconds</h4>
+      <p>Every inbound form, email, and message gets an immediate personalized response. Qualifies the lead, books test drives, and hands off to a salesperson only when the buyer is ready. No lead goes unanswered. Runs 24 hours a day, 7 days a week.</p>
+    </div>
+    <div class="bot-card" style="border-left-color:#f59e0b;">
+      <div class="bot-label" style="color:#fbbf24;">Trade-In Agent</div>
+      <h4>Converts trade-ins into inventory</h4>
+      <p>Monitors market values and proactively reaches out to past customers whose vehicles have strong trade-in timing. Initiates trade-in conversations, provides estimated value ranges, and books appraisal appointments directly. Turns existing customers into new buyers.</p>
+    </div>
+    <div class="bot-card" style="border-left-color:#ec4899;">
+      <div class="bot-label" style="color:#f472b6;">Review and Reputation Agent</div>
+      <h4>Builds CRICH Cars' online reputation</h4>
+      <p>After every purchase and service visit, automatically requests Google and Facebook reviews from customers at the optimal moment. Monitors incoming reviews, flags negative feedback for immediate human response, and tracks reputation score over time.</p>
+    </div>
+  </div>
+  <div class="slide-number">05</div>
+</div>
+
+<!-- SLIDE 5B: SERVICE AND OPERATIONS AGENTS -->
+<div class="slide">
+  <div class="slide-label">What Each Agent Does — Service, Finance, and Operations</div>
+  <h2>Six more agents.<br><span>Service, retention, and back office covered.</span></h2>
+  <div class="bot-grid">
+    <div class="bot-card">
+      <div class="bot-label">Service Scheduling Agent</div>
+      <h4>Fills the service lane automatically</h4>
+      <p>Sends automated service reminders based on mileage and time intervals for every customer in the database. Books appointments, confirms them, sends day-before reminders, and follows up after service with satisfaction check-ins. Service lane stays full without a single call made.</p>
+    </div>
+    <div class="bot-card purple">
+      <div class="bot-label">Customer Retention Agent</div>
+      <h4>Turns one-time buyers into lifetime customers</h4>
+      <p>Tracks every customer relationship and sends timely, personalized outreach at lease-end, purchase anniversaries, and mileage milestones. Proactively offers trade-in evaluations, service specials, and referral incentives before customers shop elsewhere.</p>
+    </div>
+    <div class="bot-card blue">
+      <div class="bot-label">Finance and F and I Agent</div>
+      <h4>Accelerates the deal cycle</h4>
+      <p>Pre-qualifies buyers before they arrive on the lot. Sends digital paperwork, collects documents, and prepares deal files automatically. Tracks deal stage for every active deal and surfaces financing options matched to each buyer's profile.</p>
+    </div>
+    <div class="bot-card green">
+      <div class="bot-label">Inventory Intelligence Agent</div>
+      <h4>Keeps the right cars on the lot</h4>
+      <p>Monitors inventory levels, days-to-sell metrics, and market demand signals daily. Flags aged units that need price adjustments or promotional focus. Generates weekly inventory briefings for management with recommended actions.</p>
+    </div>
+    <div class="bot-card" style="border-left-color:#f59e0b;">
+      <div class="bot-label" style="color:#fbbf24;">Ad Spend Optimization Agent</div>
+      <h4>Makes every marketing dollar count</h4>
+      <p>Monitors the performance of paid advertising across Google, Facebook, and AutoTrader. Identifies underperforming campaigns, surfaces high-converting ad formats, and recommends budget reallocation weekly. Eliminates wasted spend automatically.</p>
+    </div>
+    <div class="bot-card" style="border-left-color:#ec4899;">
+      <div class="bot-label" style="color:#f472b6;">Vendor and Parts Coordination Agent</div>
+      <h4>Keeps the service department running</h4>
+      <p>Tracks parts inventory levels, flags shortages before they delay jobs, and coordinates vendor orders automatically. Monitors supplier SLAs and service turnaround times. Eliminates the manual coordination overhead from your service manager's day.</p>
+    </div>
+  </div>
+  <div class="slide-number">05B</div>
+</div>
+
+<!-- SLIDE 6: FINANCIAL MODEL -->
+<div class="slide">
+  <div class="slide-label">Financial Model — 6 Month Deployment (12 Agents)</div>
+  <h2>The numbers<br><span>for CRICH Cars.</span></h2>
+  <table>
+    <thead>
+      <tr><th>Agent</th><th>What It Replaces / Generates</th><th>6-Month Value</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>SEO Agent</td><td>Replaces SEO agency retainer ($2K–$5K/mo)</td><td>$45K — $80K</td></tr>
+      <tr><td>Content Agent</td><td>Replaces social media manager + email marketing</td><td>$55K — $100K</td></tr>
+      <tr><td>Lead Generation Agent</td><td>8–15 extra units/month at avg $3K front-end gross</td><td>$144K — $270K</td></tr>
+      <tr><td>Lead Response Agent</td><td>Replaces BDC rep ($50K–$70K/yr)</td><td>$40K — $60K</td></tr>
+      <tr><td>Trade-In Agent</td><td>Trade-in volume uplift + used inventory sourcing</td><td>$40K — $70K</td></tr>
+      <tr><td>Review and Reputation Agent</td><td>Rating improvement drives 10–15% more inbound leads</td><td>$30K — $50K</td></tr>
+      <tr><td>Service Scheduling Agent</td><td>Service revenue recaptured + RO upsells</td><td>$60K — $100K</td></tr>
+      <tr><td>Customer Retention Agent</td><td>Repeat buyers + lease-end conversions</td><td>$45K — $75K</td></tr>
+      <tr><td>Finance and F+I Agent</td><td>Faster deal cycle + backend product attachment</td><td>$35K — $55K</td></tr>
+      <tr><td>Inventory Intelligence Agent</td><td>Aged unit turns + management time saved</td><td>$25K — $40K</td></tr>
+      <tr><td>Ad Spend Optimization Agent</td><td>15–25% reduction in wasted ad spend</td><td>$20K — $35K</td></tr>
+      <tr><td>Vendor and Parts Agent</td><td>Service manager time + parts efficiency</td><td>$15K — $25K</td></tr>
+      <tr class="total-row"><td>Total (12 Agents)</td><td>6–8 roles replaced + significant revenue uplift</td><td>$554K — $960K</td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:16px; font-size:13px;"><strong>Deployment cost (6 months): $40K — $60K</strong> &nbsp;|&nbsp; Net value: <strong style="color:#22d3ee">$494K — $900K</strong> &nbsp;|&nbsp; Payback: <strong style="color:#22d3ee">45 to 60 days</strong></p>
+  <div class="slide-number">06</div>
+</div>
+
+<!-- SLIDE 7: DEPLOYMENT PLAN -->
+<div class="slide">
+  <div class="slide-label">Deployment Plan</div>
+  <h2>Three phases.<br><span>Revenue in 30 days.</span></h2>
+  <div class="phase-grid">
+    <div class="phase-card">
+      <div class="phase-num">Phase 1 — Days 1–30</div>
+      <div class="phase-title">Lead Response + Lead Gen</div>
+      <div class="phase-detail">Lead Response Agent and Lead Generation Agent go live. Every inbound lead answered instantly. Outbound prospecting begins immediately. First additional vehicle sales within weeks.</div>
+      <div class="phase-savings">Revenue in 30 days</div>
+    </div>
+    <div class="phase-card">
+      <div class="phase-num">Phase 2 — Month 2–3</div>
+      <div class="phase-title">SEO + Content</div>
+      <div class="phase-detail">SEO Agent begins publishing optimized content weekly. Content Agent goes live across all social channels and email. Rankings improve. Organic traffic grows. Brand presence increases consistently.</div>
+      <div class="phase-savings">$150K–$250K by month 3</div>
+    </div>
+    <div class="phase-card">
+      <div class="phase-num">Phase 3 — Month 4–6</div>
+      <div class="phase-title">Service + Full Coverage</div>
+      <div class="phase-detail">Service Agent activates. Customer retention and upsell campaigns launch. Full AI workforce operational across all five functions. Reporting delivered to management monthly.</div>
+      <div class="phase-savings">$554K–$960K by month 6</div>
+    </div>
+  </div>
+  <div class="slide-number">07</div>
+</div>
+
+<!-- SLIDE 8: WHY DEVOLUTION LABS -->
+<div class="slide">
+  <div class="slide-label">Why Devolution Labs</div>
+  <h2>Not a vendor.<br><span>A workforce we operate for you.</span></h2>
+  <div class="closing-grid">
+    <div class="closing-card">
+      <h4>No IT team required</h4>
+      <p>Devolution Labs handles full deployment and ongoing operations. CRICH Cars manages outcomes, not technology. Your team sells cars. We handle everything around it.</p>
+    </div>
+    <div class="closing-card">
+      <h4>Your data stays private</h4>
+      <p>Customer records, deal history, and service data never leave your systems. Zero third-party exposure. Built for dealerships with strict data requirements.</p>
+    </div>
+    <div class="closing-card">
+      <h4>Built for automotive retail</h4>
+      <p>Each agent is configured specifically for dealership workflows — inventory, leads, service, content. Not generic AI tools that need months of training.</p>
+    </div>
+    <div class="closing-card">
+      <h4>Managed service model</h4>
+      <p>Monthly fee for up to 6 months. Full ownership option at any time. Monthly reporting on every metric: leads generated, units sold, rankings improved, revenue captured.</p>
+    </div>
+  </div>
+  <div class="slide-number">08</div>
+</div>
+
+<!-- SLIDE 9: CLOSE -->
+<div class="slide slide-cover">
+  <div class="logo">Devolution Labs</div>
+  <div class="hero-number">$416K–$700K</div>
+  <div class="hero-sub">in 6 months. 5 agents. 45-day payback.</div>
+  <div style="margin-top:36px;">
+    <p style="font-size:18px; color:#444; text-align:center;">The sales team keeps selling.<br>The AI workforce generates leads, ranks in search, and follows up — around the clock.</p>
+  </div>
+  <div class="contact-block">
+    <a href="mailto:info@devolutionlab.com">info@devolutionlab.com</a>
+    <p>devolutionlab.com</p>
+  </div>
+  <div class="slide-number">09</div>
+</div>
+
+</body>
+</html>
